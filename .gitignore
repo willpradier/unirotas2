@@ -1,0 +1,25 @@
+# Python / Django
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.log
+
+# Ambientes e segredos
+.env
+.env.*
+venv/
+env/
+*.egg-info
+
+# Banco local
+*.sqlite3
+
+# Build/output que não vai pro Git
+backend/staticfiles/
+.tmp.driveupload/
+
+# IDEs / OS
+.vscode/
+.DS_Store

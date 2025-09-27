@@ -1,0 +1,17 @@
+{% extends 'dashboard/dashboard_base.html' %}
+
+{% block title %}Confirmar Exclusão{% endblock %}
+
+{% block page_content %}
+    <h2>Confirmar Exclusão</h2>
+    <hr>
+    
+    <p>Você tem certeza que deseja deletar permanentemente o motorista <strong>"{{ motorista.nome }}"</strong>?</p>
+    <p style="color: red; font-weight: bold;">Esta ação não pode ser desfeita.</p>
+    
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit" class="btn-delete">Sim, tenho certeza. Deletar.</button>
+        <a href="{% url 'dashboard:motoristas_lista' %}" class="btn-secondary">Cancelar</a>
+    </form>
+{% endblock %}

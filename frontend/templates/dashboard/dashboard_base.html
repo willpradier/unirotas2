@@ -1,0 +1,74 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Painel{% endblock %} - Unirotas</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"/>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    
+    <div class="page-layout">
+        
+        <nav class="sidebar">
+            
+            <div class="user-info">
+                <img src="{% static 'images/logo.png' %}" alt="Unirotas Logo" class="sidebar-logo">
+                <div class="user-greeting">
+                    Olá,<br><strong>{{ user.username }}</strong>!
+                </div>
+            </div>
+            
+           <ul>
+    <li><a href="{% url 'dashboard:painel' %}" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+    
+    {% if not user.is_staff %}
+        <li><a href="#"><i class="fas fa-users"></i> Gerenciar Passageiros</a></li>
+        <li><a href="#"><i class="fas fa-car-side"></i> Solicitar Corrida</a></li>
+        <li><a href="#"><i class="fas fa-file-invoice"></i> Meus Relatórios</a></li>
+    {% endif %}
+
+    {% if user.is_staff %}
+    <hr style="border-color: #555;"> <li><a href="#"><i class="fas fa-plus-circle"></i> Transporte Extra</a></li>
+    <li><a href="#"><i class="fas fa-briefcase"></i> Clientes</a></li>
+    <li><a href="#"><i class="fas fa-map-marker-alt"></i> Locais</a></li>
+    <li><a href="#"><i class="fas fa-comment-alt"></i> Motivos</a></li>
+    <li><a href="{% url 'dashboard:motoristas_lista' %}"><i class="fas fa-id-card"></i> Motoristas</a></li>
+    <li><a href="#"><i class="fas fa-map-signs"></i> Pontos de Apanho</a></li>
+    <li><a href="#"><i class="fas fa-road"></i> Rotas</a></li>
+    <li><a href="#"><i class="fas fa-clock"></i> Turnos</a></li>
+    
+    {% if user.is_superuser %}
+        <li><a href="/admin/auth/user/" target="_blank"><i class="fas fa-users-cog"></i> Gerenciar Usuários</a></li>
+    {% endif %}
+
+    <li><a href="#"><i class="fas fa-car"></i> Veículos</a></li>
+    {% endif %}
+
+    <li>
+        <form id="logout-form" action="{% url 'accounts:logout' %}" method="POST" style="display: none;">
+            {% csrf_token %}
+        </form>
+        <a href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </a>
+    </li>
+</ul>
+        </nav>
+
+        <main class="page-content">
+            {% block page_content %}{% endblock %}
+        </main>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+    <script src="https://unpkg.com/htmx.org@1.9.5"></script>
+
+    {% block scripts %}{% endblock %}
+
+</body>
+</html>

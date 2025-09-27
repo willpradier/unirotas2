@@ -1,0 +1,15 @@
+# Arquivos temporários
+*.tmp
+.tmp*
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual env
+venv/
+.env/
+
+# VS Code
+.vscode/

@@ -1,0 +1,62 @@
+{% extends "adminpanel/base_admin.html" %}
+{% block content %}
+<div class="page-header">
+  <h1>Clientes (Empresas)</h1>
+  <a class="btn" href="{% url 'adminpanel:clientes_novo' %}">+ Nova Empresa</a>
+</div>
+
+<div class="card">
+  <form method="get" class="search-row">
+    <input type="text" name="q" placeholder="Buscar por razão social, CNPJ ou cidade..." value="{{ query }}">
+    <button class="btn" type="submit">Buscar</button>
+    {% if query %}
+      <a class="btn" href="{% url 'adminpanel:clientes_lista' %}">Limpar</a>
+    {% endif %}
+  </form>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Razão Social</th>
+        <th>CNPJ</th>
+        <th>Cidade/UF</th>
+        <th>Ativa</th>
+        <th>Tel. Gestor Master</th>
+        <th style="width:220px;">Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% if page_obj.object_list %}
+        {% for e in page_obj.object_list %}
+          <tr>
+            <td>{{ e.name }}</td>
+            <td>{{ e.cnpj }}</td>
+            <td>{{ e.city }} / {{ e.uf }}</td>
+            <td>{{ e.active|yesno:"Sim,Não" }}</td>
+            <td>—</td>
+            <td class="actions">
+              <a class="btn" href="{% url 'adminpanel:empresa_detalhe' e.pk %}">Detalhe</a>
+              <a class="btn" href="{% url 'adminpanel:clientes_editar' e.pk %}">Editar</a>
+              <a class="btn" href="{% url 'adminpanel:gestores_lista' e.pk %}">Gestores</a>
+            </td>
+          </tr>
+        {% endfor %}
+      {% else %}
+        <tr><td colspan="6">Nenhuma empresa cadastrada.</td></tr>
+      {% endif %}
+    </tbody>
+  </table>
+</div>
+
+{% if page_obj.paginator.num_pages > 1 %}
+  <div class="pagination">
+    {% if page_obj.has_previous %}
+      <a href="?q={{ query }}&page={{ page_obj.previous_page_number }}">« Anterior</a>
+    {% endif %}
+    <span>Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}
+      <a href="?q={{ query }}&page={{ page_obj.next_page_number }}">Próxima »</a>
+    {% endif %}
+  </div>
+{% endif %}
+{% endblock %}

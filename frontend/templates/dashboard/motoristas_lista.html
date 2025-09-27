@@ -1,0 +1,58 @@
+{% extends 'dashboard/dashboard_base.html' %}
+
+{% block title %}Lista de Motoristas{% endblock %}
+
+{% block page_content %}
+    <h2>Gestão de Motoristas</h2>
+    <p>Aqui você pode ver e gerenciar os motoristas cadastrados.</p>
+
+    <a href="{% url 'dashboard:motoristas_adicionar' %}" style="margin-bottom: 1.5rem; display: inline-block; background-color: #28a745; color: white; padding: 10px 15px; text-decoration: none; border-radius: 5px;">
+        <i class="fas fa-plus"></i> Adicionar Novo Motorista
+    </a>
+
+    <div style="margin-bottom: 1.5rem;">
+        <input type="text"
+               name="q"
+               placeholder="Pesquisar por nome..."
+               style="padding: 10px; width: 100%; box-sizing: border-box; border: 1px solid #ccc; border-radius: 5px;"
+               hx-get="{% url 'dashboard:motoristas_buscar' %}"
+               hx-trigger="keyup changed delay:300ms"
+               hx-target="#lista-de-motoristas">
+    </div>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>CNH</th>
+                <th>Telefone</th>
+                <th>Status</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody id="lista-de-motoristas">
+            {% include 'dashboard/partials/_motoristas_tbody.html' with motoristas=page_obj %}
+        </tbody>
+    </table>
+
+    <div class="pagination" style="margin-top: 20px; text-align: center;">
+        <span class="step-links">
+            {% if page_obj.has_previous %}
+                <a href="?page=1">&laquo; primeira</a>
+                <a href="?page={{ page_obj.previous_page_number }}">anterior</a>
+            {% endif %}
+
+            <span class="current">
+                Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}.
+            </span>
+
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}">próxima</a>
+                <a href="?page={{ page_obj.paginator.num_pages }}">última &raquo;</a>
+            {% endif %}
+        </span>
+    </div>
+
+{% endblock %}
+
+{% block scripts %}{% endblock %}

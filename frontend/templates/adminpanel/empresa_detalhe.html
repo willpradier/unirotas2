@@ -1,0 +1,129 @@
+{% extends "adminpanel/base_admin.html" %}
+{% block content %}
+
+<div class="page-header">
+  <h1>Empresa • {{ empresa.name }}</h1>
+  <div class="actions">
+    <a class="btn" href="{% url 'adminpanel:clientes_editar' pk=empresa.pk %}">Editar</a>
+    <a class="btn" href="{% url 'adminpanel:gestores_lista' pk=empresa.pk %}">Gestores</a>
+    <a class="btn" href="{% url 'adminpanel:clientes_lista' %}">← Voltar</a>
+  </div>
+</div>
+
+<!-- Resumo rápido -->
+<div class="card table-wrap" style="margin-bottom:16px;">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Razão Social</th>
+        <th>CNPJ</th>
+        <th>Cidade/UF</th>
+        <th class="ta-center">Ativa</th>
+        <th class="ta-center">Logo</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>{{ empresa.name }}</td>
+        <td class="nowrap">{{ empresa.cnpj }}</td>
+        <td>{{ empresa.city }} / {{ empresa.uf }}</td>
+        <td class="ta-center">{% if empresa.active %}Sim{% else %}Não{% endif %}</td>
+        <td class="ta-center">
+          {% if empresa.logo %}
+            <img src="{{ empresa.logo.url }}" alt="Logo" style="height:48px;">
+          {% else %}
+            <span class="muted">—</span>
+          {% endif %}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Dados fiscais -->
+<div class="card table-wrap">
+  <h3>Dados fiscais</h3>
+  <table class="table">
+    <tbody>
+      <tr>
+        <td style="width:220px" class="muted">CNPJ</td>
+        <td class="nowrap">{{ empresa.cnpj }}</td>
+      </tr>
+      <tr>
+        <td class="muted">Inscrição Estadual</td>
+        <td>{{ empresa.ie|default:"—" }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Contato -->
+<div class="card table-wrap">
+  <h3>Contato</h3>
+  <table class="table">
+    <tbody>
+      <tr>
+        <td style="width:220px" class="muted">E-mail</td>
+        <td class="nowrap">{{ empresa.email }}</td>
+      </tr>
+      <tr>
+        <td class="muted">Telefone</td>
+        <td class="nowrap">{{ empresa.phone }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Endereço -->
+<div class="card table-wrap">
+  <h3>Endereço</h3>
+  <table class="table">
+    <tbody>
+      <tr><td style="width:220px" class="muted">Logradouro</td><td>{{ empresa.street }}</td></tr>
+      <tr><td class="muted">Número</td><td>{{ empresa.number }}</td></tr>
+      <tr><td class="muted">Complemento</td><td>{{ empresa.complement|default:"—" }}</td></tr>
+      <tr><td class="muted">Bairro</td><td>{{ empresa.district }}</td></tr>
+      <tr><td class="muted">Cidade/UF</td><td>{{ empresa.city }} / {{ empresa.uf }}</td></tr>
+      <tr><td class="muted">CEP</td><td class="nowrap">{{ empresa.cep }}</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Passageiros (se vierem no contexto) -->
+{% if passageiros %}
+  <h2>Passageiros</h2>
+  <div class="card table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>E-mail</th>
+          <th>Telefone</th>
+          <th>CPF</th>
+          <th class="ta-center">Ativo</th>
+          <th class="ta-center">Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in passageiros %}
+        <tr>
+          <td>{{ p.name }}</td>
+          <td class="nowrap">{{ p.email }}</td>
+          <td class="nowrap">{{ p.phone }}</td>
+          <td class="nowrap">{{ p.cpf }}</td>
+          <td class="ta-center">{% if p.active %}Sim{% else %}Não{% endif %}</td>
+          <td class="ta-center">
+            <span class="actions">
+              <a class="btn btn-danger" href="{% url 'adminpanel:passageiro_remover' pk=p.pk %}">Remover</a>
+            </span>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6" class="ta-center muted">Nenhum passageiro cadastrado.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endif %}
+
+{% endblock %}

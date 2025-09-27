@@ -1,0 +1,111 @@
+{% extends "adminpanel/base_admin.html" %}
+{% block content %}
+  <div class="page-header"><h1>{{ titulo }}</h1></div>
+
+  <div class="card">
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      {# mensagens flash (success/error) #}
+      {% if messages %}
+        {% for m in messages %}
+          <div class="alert {% if m.tags %}alert-{{ m.tags }}{% endif %}">{{ m }}</div>
+        {% endfor %}
+      {% endif %}
+
+      {# erros gerais do formulário #}
+      {% if form.non_field_errors %}
+        <div class="alert alert-error">
+          {{ form.non_field_errors }}
+        </div>
+      {% endif %}
+
+      <fieldset>
+        <legend>Dados fiscais</legend>
+        <div class="grid-2">
+          <p class="{% if form.name.errors %}has-error{% endif %}">
+            {{ form.name.label_tag }} {{ form.name }}
+            {% for e in form.name.errors %}<small class="error">{{ e }}</small>{% endfor %}
+          </p>
+          <p class="{% if form.cnpj.errors %}has-error{% endif %}">
+            {{ form.cnpj.label_tag }} {{ form.cnpj }}
+            {% for e in form.cnpj.errors %}<small class="error">{{ e }}</small>{% endfor %}
+          </p>
+          <p class="{% if form.ie.errors %}has-error{% endif %}">
+            {{ form.ie.label_tag }} {{ form.ie }}
+            {% for e in form.ie.errors %}<small class="error">{{ e }}</small>{% endfor %}
+          </p>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Contato</legend>
+        <div class="grid-2">
+          <p class="{% if form.email.errors %}has-error{% endif %}">
+            {{ form.email.label_tag }} {{ form.email }}
+            {% for e in form.email.errors %}<small class="error">{{ e }}</small>{% endfor %}
+          </p>
+          <p class="{% if form.phone.errors %}has-error{% endif %}">
+            {{ form.phone.label_tag }} {{ form.phone }}
+            {% for e in form.phone.errors %}<small class="error">{{ e }}</small>{% endfor %}
+          </p>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Endereço</legend>
+        <p class="{% if form.street.errors %}has-error{% endif %}">
+          {{ form.street.label_tag }} {{ form.street }}
+          {% for e in form.street.errors %}<small class="error">{{ e }}</small>{% endfor %}
+        </p>
+        <div class="grid-3">
+          <p class="{% if form.number.errors %}has-error{% endif %}">
+            {{ form.number.label_tag }} {{ form.number }}
+            {% for e in form.number.errors %}<small class="error">{{ e }}</small>{% endfor %}
+          </p>
+          <p class="{% if form.complement.errors %}has-error{% endif %}">
+            {{ form.complement.label_tag }} {{ form.complement }}
+            {% for e in form.complement.errors %}<small class="error">{{ e }}</small>{% endfor %}
+          </p>
+          <p class="{% if form.district.errors %}has-error{% endif %}">
+            {{ form.district.label_tag }} {{ form.district }}
+            {% for e in form.district.errors %}<small class="error">{{ e }}</small>{% endfor %}
+          </p>
+        </div>
+        <div class="grid-3">
+          <p class="{% if form.city.errors %}has-error{% endif %}">
+            {{ form.city.label_tag }} {{ form.city }}
+            {% for e in form.city.errors %}<small class="error">{{ e }}</small>{% endfor %}
+          </p>
+          <p class="{% if form.uf.errors %}has-error{% endif %}">
+            {{ form.uf.label_tag }} {{ form.uf }}
+            {% for e in form.uf.errors %}<small class="error">{{ e }}</small>{% endfor %}
+          </p>
+          <p class="{% if form.cep.errors %}has-error{% endif %}">
+            {{ form.cep.label_tag }} {{ form.cep }}
+            {% for e in form.cep.errors %}<small class="error">{{ e }}</small>{% endfor %}
+          </p>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Outros</legend>
+        <div class="grid-2">
+          <p class="{% if form.logo.errors %}has-error{% endif %}">
+            {{ form.logo.label_tag }} {{ form.logo }}
+            {% for e in form.logo.errors %}<small class="error">{{ e }}</small>{% endfor %}
+          </p>
+          <p class="{% if form.active.errors %}has-error{% endif %}">
+            {{ form.active.label_tag }} {{ form.active }}
+            {% for e in form.active.errors %}<small class="error">{{ e }}</small>{% endfor %}
+          </p>
+        </div>
+      </fieldset>
+
+      <div style="margin-top:12px; display:flex; gap:.5rem;">
+        <button class="btn" type="submit">Salvar</button>
+        <a class="btn" href="{% url 'adminpanel:clientes_lista' %}">Cancelar</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}

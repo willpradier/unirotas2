@@ -1,0 +1,83 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Unirotas Transportes{% endblock %}</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"/>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+{% block header %}
+<header class="main-header">
+  <div class="container">
+    <a href="{% url 'core:home' %}" class="logo">
+      <img src="{% static 'images/logo.png' %}" alt="Unirotas Logo">
+    </a>
+
+    <nav class="main-nav">
+      <ul>
+        <li><a href="{% url 'core:home' %}">Início</a></li>
+        <li><a href="{% url 'core:sobre' %}">Sobre nós</a></li>
+        <li><a href="{% url 'core:servicos' %}">Serviços</a></li>
+
+        {% if user.is_authenticated %}
+          <li><a href="{% url 'accounts:after_login' %}">Minha Área</a></li>
+          <li>
+            <form id="logout-form-main" action="{% url 'accounts:logout' %}" method="post" style="display:none;">
+              {% csrf_token %}
+            </form>
+            <a href="#" onclick="event.preventDefault(); document.getElementById('logout-form-main').submit();">
+              Logout
+            </a>
+          </li>
+        {% else %}
+          <li><a href="{% url 'accounts:login' %}">Entrar</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+  </div>
+</header>
+{% endblock header %}
+
+<main class="container page-content">
+  {% block content %}{% endblock content %}
+</main>
+
+{% block footer %}
+<section class="contact-details">
+  <div class="container">
+    <div class="contact-item">
+      <i class="fas fa-map-marker-alt"></i>
+      <p>TF-10, KM 32, Passo Raso, Triunfo-RS, 95840-000</p>
+    </div>
+    <div class="contact-item">
+      <i class="fas fa-phone"></i>
+      <p><a href="tel:5135543084">51 35543084</a></p>
+    </div>
+    <div class="contact-item">
+      <i class="fas fa-envelope"></i>
+      <p><a href="mailto:comercial@unirotastransportes.com.br">comercial@unirotastransportes.com.br</a></p>
+    </div>
+  </div>
+</section>
+
+<footer class="main-footer">
+  <div class="container">
+    <div class="footer-credits">
+      <p>&copy; {% now "Y" %} - Unirotas Transportes. Todos os direitos reservados.</p>
+      <p>Desenvolvido por <a href="https://intec.tec.br/" target="_blank">Intec.tec.br</a></p>
+    </div>
+  </div>
+</footer>
+{% endblock footer %}
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+{% block scripts %}{% endblock scripts %}
+
+</body>
+</html>

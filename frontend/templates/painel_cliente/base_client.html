@@ -1,0 +1,38 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <title>Unirotas • Cliente</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="client-layout">
+
+  <aside class="sidebar">
+    <div class="brand brand--boxed">
+      <img src="{% static 'images/logo.png' %}" class="brand-logo" alt="Unirotas">
+      <div class="hello">Olá, <b>{{ request.user.username }}</b>!</div>
+    </div>
+
+    <ul class="nav">
+      <li><a href="{% url 'clientpanel:dashboard' %}">Dashboard</a></li>
+      <li><a href="{% url 'clientpanel:passageiros' %}">Gerenciar Passageiros</a></li>
+      <li><a href="{% url 'clientpanel:solicitar_corrida' %}">Solicitar Corrida</a></li>
+      <li><a href="{% url 'clientpanel:solicitacoes' %}">Minhas Solicitações</a></li>
+      <li>
+        <form id="logout-form-client" action="{% url 'accounts:logout' %}" method="post" style="display:none;">
+          {% csrf_token %}
+        </form>
+        <a href="#" onclick="event.preventDefault(); document.getElementById('logout-form-client').submit();">
+          Logout
+        </a>
+      </li>
+    </ul>
+  </aside>
+
+  <main class="content">
+    {% block content %}{% endblock %}
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,30 @@
+{% extends 'main_app/base.html' %}
+
+{% block title %}Painel do Cliente - Unirotas{% endblock %}
+
+{% block header %}{% endblock %}
+
+{% block layout %}
+    <div class="page-layout">
+        <nav class="sidebar">
+            <ul>
+                <li><a href="{% url 'painel' %}"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="#"><i class="fas fa-road"></i> Minhas Rotas</a></li>
+                <li><a href="#"><i class="fas fa-car-side"></i> Solicitar Corrida</a></li>
+                <li><a href="#"><i class="fas fa-file-invoice"></i> Relatórios</a></li>
+                <li><a href="#"><i class="fas fa-cog"></i> Configurações</a></li>
+                <li><a href="{% url 'logout' %}"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </nav>
+
+        <main class="page-content">
+            {% block content %}
+                <div class="container page-content">
+                    <h2>Bem-vindo ao seu Painel, {{ user.username }}!</h2>
+                    <p>Esta é a sua área restrita. Em breve, você poderá gerenciar suas rotas e informações por aqui.</p>
+                </div>
+            {% endblock %}
+        </main>
+    </div>
+{% endblock %}
+{% block footer %}{% endblock %}

@@ -1,0 +1,572 @@
+/* main_app/static/main_app/css/style.css */
+
+/* Reset básico e configurações gerais do corpo */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f8f9fa; /* Fundo branco como no site */
+    color: #333;
+}
+
+/* Classe container para centralizar o conteúdo e dar um limite de largura */
+.container {
+    max-width: 1200px;
+    margin: 0 auto; /* Centraliza o container na página */
+    padding: 0 20px; /* Adiciona um respiro nas laterais */
+}
+
+/* Estilização do Cabeçalho */
+.main-header {
+    background-color: #f0f0f0;
+    padding: 15px 0;
+    border-bottom: 1px solid #eeeeee;
+    display: flex; /* Alinha o logo e o menu */
+    justify-content: space-between; /* Coloca um de cada lado */
+    align-items: center;
+}
+
+.main-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.logo img {
+    max-height: 60px;
+    width: auto;
+    display: block;
+}
+
+
+/* Estilização da Navegação */
+.main-nav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none; /* Remove as bolinhas da lista */
+    display: flex; /* Coloca os itens do menu lado a lado */
+}
+
+.main-nav ul li {
+    margin-left: 25px;
+}
+
+.main-nav ul li a {
+    text-decoration: none;
+    color: #555555; /* Cor do texto do menu */
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.main-nav ul li a:hover {
+    color: #0055a5; /* Um azul um pouco mais claro ao passar o mouse */
+}
+
+/* Estilização do Rodapé */
+.main-footer {
+    background-color: #f8f9fa; /* Um cinza bem claro */
+    color: #6c757d;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 40px;
+    border-top: 1px solid #eeeeee;
+}
+/* Estilos para o Carrossel Swiper */
+.swiper {
+  width: 100%;
+ aspect-ratio: 16 / 9;
+  height: auto;
+  margin-bottom: 40px;
+  border-radius: 8px;
+}
+
+.swiper-slide {
+  text-align: center;
+  font-size: 18px;
+  background: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.swiper-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Faz a imagem cobrir o slide sem distorcer */
+}
+
+/* Adicionando um padding ao conteúdo da página para não ficar colado */
+.page-content {
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+/* ============================================= */
+/* CSS PARA A SEÇÃO PRINCIPAL (CARROSSEL + TEXTO) */
+/* ============================================= */
+
+.hero-section {
+    display: flex; /* <-- Liga o modo Flexbox para alinhar lado a lado */
+    align-items: center; /* Alinha verticalmente o carrossel e o texto */
+    gap: 40px; /* Cria um espaço de 40px entre os dois */
+    margin-top: 40px;
+    margin-bottom: 40px;
+}
+
+.hero-carousel {
+    flex: 1; /* Faz o carrossel ocupar 2 partes do espaço (mais largo) */
+    min-width: 0; /* Correção para o Flexbox lidar bem com o carrossel */
+}
+
+.hero-text {
+    flex: 1; /* Faz o texto ocupar 1 parte do espaço (mais estreito) */
+}
+
+.hero-text h2 {
+    font-size: 32px;
+    color: #003366; /* Azul escuro da marca */
+    margin-top: 0; /* Remove a margem de cima do título */
+}
+
+.hero-text p {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+/* Estilo para o botão de cotação */
+.btn-primary {
+    display: inline-block;
+    background-color: #0055a5;
+    color: #ffffff;
+    padding: 12px 24px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    margin-top: 20px;
+    transition: background-color 0.3s ease; /* Efeito suave na cor */
+}
+
+.btn-primary:hover {
+    background-color: #003366;
+}
+
+
+.footer-contact-info {
+    display: flex; /* Alinha as informações em colunas */
+    justify-content: space-around; /* Distribui o espaço entre elas */
+    text-align: left;
+    padding: 20px 0;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #dddddd; /* Adiciona uma linha separadora */
+}
+
+.footer-contact-info h4 {
+    color: #003366; /* Azul escuro da marca */
+    margin-bottom: 10px;
+}
+
+.footer-contact-info p {
+    margin: 0;
+    line-height: 1.6;
+}
+
+.footer-credits {
+    text-align: center;
+    font-size: 14px;
+    color: #6c757d;
+}
+
+.footer-credits p {
+    margin: 5px 0;
+}
+
+/* ============================================= */
+/* CSS PARA A SEÇÃO DE DETALHES DE CONTATO       */
+/* ============================================= */
+
+.contact-details {
+    background-color: #f8f9fa; /* Azul escuro da marca */
+    color: #003366; /* Texto branco */
+    padding: 40px 0;
+}
+
+.contact-details .container {
+    display: flex; /* Alinha os 3 itens lado a lado */
+    justify-content: space-around; /* Espaça igualmente */
+    align-items: flex-start; /* Alinha os itens no topo */
+    flex-wrap: wrap; /* Permite que os itens quebrem a linha em telas pequenas */
+    gap: 20px; /* Espaço entre os itens */
+}
+
+.contact-item {
+    display: flex; /* Alinha o ícone e o texto lado a lado */
+    align-items: center; /* Centraliza verticalmente o ícone com o texto */
+    text-align: left;
+    flex: 1; /* Faz cada item tentar ocupar o mesmo espaço */
+    min-width: 280px; /* Largura mínima antes de quebrar a linha */
+}
+
+.contact-item i {
+    font-size: 16px; /* Tamanho do ícone */
+    margin-right: 15px; /* Espaço entre o ícone e o texto */
+    color: #003366;
+}
+
+.contact-item p {
+    margin: 0;
+    font-size: 16px;
+}
+
+/* ============================================= */
+/* CSS PARA A PÁGINA DE LOGIN                    */
+/* ============================================= */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 0;
+}
+
+.login-form {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.login-form h2 {
+    color: #003366;
+    margin-bottom: 10px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #555;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box; /* Garante que o padding não aumente a largura total */
+}
+
+.login-form .btn-primary {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+}
+
+.login-links {
+    margin-top: 20px;
+}
+
+.login-links a {
+    color: #0055a5;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.login-links a:hover {
+    text-decoration: underline;
+}
+/* Layout da página */
+.page-layout {
+    display: flex;
+    min-height: calc(100vh - 100px); /* Ajusta a altura da área de conteúdo, subtraindo o cabeçalho e o rodapé */
+}
+
+/* Estilização da barra lateral */
+.sidebar {
+    width: 250px; /* Largura do menu */
+    background-color: #333; /* Cor de fundo escura, como na imagem de referência */
+    padding-top: 20px;
+    color: #fff; /* Cor do texto */
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1); /* Sombra suave para dar profundidade */
+}
+
+.sidebar ul {
+    list-style: none; /* Remove os marcadores de lista */
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar a {
+    display: block; /* Faz o link ocupar toda a largura do item */
+    color: #fff;
+    padding: 15px 20px;
+    text-decoration: none;
+    transition: background-color 0.3s ease; /* Transição suave para o efeito de hover */
+    font-size: 16px;
+    border-left: 5px solid transparent; /* Cria um espaço para o destaque ativo */
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background-color: #555; /* Cor de fundo ao passar o mouse ou quando o item está ativo */
+    border-left: 5px solid #007bff; /* Destaque azul na lateral esquerda */
+}
+
+.sidebar a i {
+    margin-right: 15px; /* Espaço entre o ícone e o texto */
+}
+
+/* Estilização da área de conteúdo principal */
+.page-content {
+    flex-grow: 1; /* Faz o conteúdo ocupar todo o espaço restante horizontalmente */
+    padding: 20px;
+}
+
+/* Correção para o conteúdo principal não ser afetado pelo contêiner do menu lateral */
+.container.page-content {
+    /* Reseta as configurações para o painel.html */
+    max-width: none;
+    margin: 0;
+}
+
+/* ============================================= */
+/* CSS PARA TABELAS DE FORMULÁRIO                */
+/* ============================================= */
+
+.form-table {
+    width: 100%;
+    border-collapse: collapse; /* Remove espaços entre as células */
+}
+
+.form-table th, .form-table td {
+    padding: 12px;
+    border-bottom: 1px solid #eee; /* Linha sutil separando as linhas */
+}
+
+.form-table th {
+    text-align: left;
+    width: 25%; /* Largura fixa para os rótulos */
+    background-color: #f8f9fa;
+    font-weight: bold;
+}
+
+/* A REGRA MÁGICA: Pinta o fundo de toda linha ímpar (odd) da tabela */
+.form-table tr:nth-child(odd) {
+    background-color: #fdfdfd;
+}
+/* ============================================= */
+/* CSS PARA TABELAS DE DADOS (LISTAGEM)          */
+/* ============================================= */
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    font-size: 16px;
+}
+
+.table th, .table td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+
+.table th {
+    background-color: #f2f2f2;
+    font-weight: bold;
+    color: #333;
+}
+
+/* A MÁGICA DO ZEBRA STRIPING */
+.table tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.table tbody tr:hover {
+    background-color: #f1f1f1;
+}
+
+/* ============================================= */
+/* CSS PARA BOTÕES DE AÇÃO EM TABELAS            */
+/* ============================================= */
+
+/* Estilo para o botão de Edição (Amarelo) */
+.btn-edit {
+    padding: 5px 10px;
+    background-color: #ffc107;
+    color: #212529;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: bold;
+}
+.btn-edit:hover {
+    background-color: #e0a800;
+}
+
+/* Estilo para o botão de Deletar (Vermelho) */
+.btn-delete {
+    padding: 5px 10px;
+    background-color: #dc3545;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: bold;
+}
+.btn-delete:hover {
+    background-color: #c82333;
+}
+/* ============================================= */
+/* CSS PARA SAUDAÇÃO DO USUÁRIO NA SIDEBAR       */
+/* ============================================= */
+
+.user-info {
+    display: flex; /* ATIVA O MODO FLEXBOX */
+    align-items: center; /* Alinha os itens verticalmente ao centro */
+    padding: 15px;
+    border-bottom: 1px solid #555;
+}
+
+.sidebar-logo {
+    max-width: 70px; /* Um pouco menor para caber no círculo */
+    height: 70px;    /* Altura e largura iguais para formar um círculo perfeito */
+    margin-right: 15px;
+    
+    /* --- NOVAS PROPRIEDADES --- */
+    background-color: #ffffff; /* Fundo branco */
+    border-radius: 50%;      /* A mágica que cria o círculo! */
+    padding: 5px;            /* Um respiro entre o logo e a borda do círculo */
+    box-sizing: border-box;  /* Garante que o padding não aumente o tamanho total */
+    object-fit: contain;     /* Garante que o logo caiba dentro do espaço sem distorcer */
+}
+
+.user-greeting {
+    color: #e0e0e0;
+    font-size: 16px;
+}
+
+.user-greeting strong {
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 1.1em;
+}
+/* ===========================
+   Admin Panel (namespaced)
+   =========================== */
+.admin-layout * { box-sizing: border-box; }
+.admin-layout { background:#f5f6f8; color:#111827; margin:0; }
+
+/* Sidebar */
+.admin-layout .sidebar {
+  position: fixed; inset: 0 auto 0 0; width: 260px;
+  background:#1f2937; color:#e5e7eb; padding:16px; overflow-y:auto;
+  box-shadow: 2px 0 8px rgba(0,0,0,.08);
+}
+.admin-layout .brand {
+  display:flex; align-items:center; gap:12px; margin-bottom:16px;
+}
+.admin-layout .brand-logo {
+  width: 44px;                /* controla o tamanho do logo */
+  height: 44px;
+  object-fit: contain;
+  display: block;
+}
+.admin-layout .brand .hello { font-size:14px; opacity:.9; }
+
+/* Menu */
+.admin-layout .nav { list-style:none; margin:8px 0 0; padding:0; }
+.admin-layout .nav li { margin:6px 0; }
+.admin-layout .nav a {
+  display:block; padding:10px 12px; border-radius:10px; text-decoration:none; color:#e5e7eb;
+}
+.admin-layout .nav a:hover { background:#374151; color:#fff; }
+
+/* Conteúdo */
+.admin-layout .content { margin-left:260px; padding:24px; }
+.admin-layout h1 { margin:0 0 12px; font-size:24px; }
+.admin-layout p { margin:0 0 12px; }
+
+/* segurança: qualquer img na sidebar nunca passa da largura */
+.admin-layout .sidebar img { max-width: 100%; height: auto; }
+/* extras do painel */
+.admin-layout .brand--boxed{
+  background:#fff; color:#111; padding:10px 12px; border-radius:12px;
+  display:flex; align-items:center; gap:12px; margin-bottom:16px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.06);
+}
+.admin-layout .brand-logo{ width:64px; height:64px; object-fit:contain; }
+.admin-layout .page-header{ display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; }
+.admin-layout .btn{ display:inline-block; padding:10px 12px; border-radius:8px; background:#1f2937; color:#fff; text-decoration:none; }
+.admin-layout .btn:hover{ background:#111827; }
+.admin-layout .card{ background:#fff; border-radius:12px; padding:16px; box-shadow:0 1px 2px rgba(0,0,0,.06); }
+
+/* ===== Client Panel (usa layout semelhante ao admin) ===== */
+.client-layout * { box-sizing: border-box; }
+.client-layout { background:#f5f6f8; color:#111827; margin:0; }
+.client-layout .sidebar { position:fixed; inset:0 auto 0 0; width:260px; background:#0f172a; color:#e5e7eb; padding:16px; overflow:auto; box-shadow:2px 0 8px rgba(0,0,0,.08);}
+.client-layout .brand{ display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+.client-layout .brand--boxed{ background:#fff; color:#111; padding:10px 12px; border-radius:12px; box-shadow:0 1px 2px rgba(0,0,0,.06);}
+.client-layout .brand-logo{ width:64px; height:64px; object-fit:contain; }
+.client-layout .nav{ list-style:none; margin:8px 0 0; padding:0; }
+.client-layout .nav li{ margin:6px 0; }
+.client-layout .nav a{ display:block; padding:10px 12px; border-radius:10px; text-decoration:none; color:#e5e7eb; }
+.client-layout .nav a:hover{ background:#334155; color:#fff; }
+.client-layout .content{ margin-left:260px; padding:24px; }
+.client-layout h1{ margin:0 0 12px; font-size:24px; }
+.client-layout .btn{ display:inline-block; padding:10px 12px; border-radius:8px; background:#0f172a; color:#fff; text-decoration:none; }
+.client-layout .btn:hover{ background:#0b1222; }
+.client-layout .card{ background:#fff; border-radius:12px; padding:16px; box-shadow:0 1px 2px rgba(0,0,0,.06); }
+
+/* --- Tables --- */
+.table-wrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(20, 30, 50, 0.05);
+}
+
+.table thead th {
+  background: #f7f8fa;
+  font-weight: 600;
+  letter-spacing: .02em;
+  text-align: left;
+  padding: 12px 16px;
+  border-bottom: 1px solid #eef0f3;
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #eef0f3;
+  vertical-align: middle;
+}
+
+.table tr:hover td {
+  background: #fafbfc;
+}
+
+.ta-center { text-align: center; }
+.ta-right  { text-align: right; }
+.nowrap    { white-space: nowrap; }
+
+.table .actions {
+  display: inline-flex;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+}
+
+.muted { color: #7c8795; }

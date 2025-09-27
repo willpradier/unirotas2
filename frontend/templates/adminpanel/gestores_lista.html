@@ -1,0 +1,74 @@
+{% extends "adminpanel/base_admin.html" %}
+{% block content %}
+  <div class="page-header">
+    <h1>Gestores — {{ empresa.name }}</h1>
+    <a class="btn" href="{% url 'adminpanel:clientes_lista' %}">← Voltar</a>
+  </div>
+
+  <div class="card" style="margin-bottom:16px;">
+    <h3 style="margin-top:0;">Adicionar Gestor</h3>
+    <form method="post" action="{% url 'adminpanel:gestores_add' empresa.pk %}">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="btn" type="submit">Adicionar</button>
+    </form>
+  </div>
+
+  <div class="card" style="margin-bottom:16px;">
+    <h3 style="margin-top:0;">Gestores atuais</h3>
+    {% if gestores %}
+      <ul>
+        {% for g in gestores %}
+          <li style="margin:8px 0;">
+            {{ g.user.username }} — {{ g.user.email }}
+            <form action="{% url 'adminpanel:gestores_remover' empresa.pk g.pk %}" method="post" style="display:inline">
+              {% csrf_token %}
+              <button class="btn btn-danger" onclick="return confirm('Remover gestor {{ g.user.username }}?')">Remover</button>
+            </form>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>Nenhum gestor associado.</p>
+    {% endif %}
+  </div>
+
+  <div class="card" style="margin-bottom:16px;">
+    <h3 style="margin-top:0;">Adicionar Passageiro</h3>
+    <form method="post" action="{% url 'adminpanel:passageiros_add' empresa.pk %}">
+      {% csrf_token %}
+      {{ form_passageiro.as_p }}
+      <button class="btn" type="submit">Adicionar passageiro</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">Passageiros</h3>
+    {% if passageiros %}
+      <table class="nice-table">
+        <thead>
+          <tr><th>Nome</th><th>E-mail</th><th>Telefone</th><th>CPF</th><th>Ativo</th><th style="width:140px;">Ações</th></tr>
+        </thead>
+        <tbody>
+          {% for p in passageiros %}
+            <tr>
+              <td>{{ p.full_name }}</td>
+              <td>{{ p.email }}</td>
+              <td>{{ p.phone }}</td>
+              <td>{{ p.document }}</td>
+              <td>{{ p.active|yesno:"Sim,Não" }}</td>
+              <td>
+                <form action="{% url 'adminpanel:passageiros_remover' empresa.pk p.pk %}" method="post" style="display:inline">
+                  {% csrf_token %}
+                  <button class="btn btn-danger" onclick="return confirm('Remover passageiro {{ p.full_name }}?')">Remover</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>Nenhum passageiro cadastrado.</p>
+    {% endif %}
+  </div>
+{% endblock %}

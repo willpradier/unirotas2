@@ -1,0 +1,43 @@
+{% extends 'dashboard/dashboard_base.html' %}
+
+{% block title %}Adicionar Motorista{% endblock %}
+
+{% block page_content %}
+    <h2>Adicionar Novo Motorista</h2>
+    <hr>
+    
+    <form method="POST">
+        {% csrf_token %}
+        
+        <table class="form-table">
+            {% for field in form %}
+                <tr>
+                    <th>{{ field.label_tag }}</th>
+                    <td>
+                        {{ field }}
+                        {% if field.help_text %}
+                            <small style="color: grey;">{{ field.help_text }}</small>
+                        {% endif %}
+                        {% for error in field.errors %}
+                            <p style="color: red;">{{ error }}</p>
+                        {% endfor %}
+                    </td>
+                </tr>
+            {% endfor %}
+        </table>
+        
+        <br>
+        <button type="submit" class="btn-primary">Salvar Motorista</button>
+        <a href="{% url 'dashboard:motoristas_lista' %}" class="btn-secondary">Cancelar</a>
+    </form>
+{% endblock %}
+
+
+{% block scripts %}
+<script>
+    $(document).ready(function(){
+        // A máscara continua aqui, sem alterações.
+        $('#id_telefone').mask('(00) 00000-0000');
+    });
+</script>
+{% endblock %}

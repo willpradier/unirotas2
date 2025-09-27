@@ -1,0 +1,22 @@
+{% for motorista in motoristas %}
+<tr>
+    <td>{{ motorista.nome }}</td>
+    <td>{{ motorista.cnh }}</td>
+    <td>{{ motorista.telefone }}</td>
+    <td>
+        {% if motorista.ativo %}
+            <span style="color: green;">Ativo</span>
+        {% else %}
+            <span style="color: red;">Inativo</span>
+        {% endif %}
+    </td>
+    <td>
+        <a href="{% url 'dashboard:motoristas_editar' pk=motorista.pk %}" class="btn-edit">Editar</a>
+        <a href="{% url 'dashboard:motoristas_deletar' pk=motorista.pk %}" class="btn-delete" style="margin-left: 10px;">Deletar</a>
+    </td>
+</tr>
+{% empty %}
+<tr>
+    <td colspan="5">Nenhum motorista encontrado com este nome.</td>
+</tr>
+{% endfor %}

@@ -1,0 +1,43 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <title>Unirotas • Admin</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="admin-layout">
+    <aside class="sidebar">
+    <div class="brand brand--boxed">
+  <img src="{% static 'images/logo.png' %}" class="brand-logo" alt="Unirotas">
+  <div class="hello">Olá, <b>{{ request.user.username }}</b>!</div>
+</div>
+
+    <ul class="nav">
+      <li><a href="{% url 'adminpanel:dashboard' %}">Dashboard</a></li>
+      <li><a href="{% url 'adminpanel:transporte_extra' %}">Transporte Extra</a></li>
+      <li><a href="{% url 'adminpanel:clientes_lista' %}">Clientes</a></li>
+      <li><a href="{% url 'adminpanel:locais' %}">Locais</a></li>
+      <li><a href="{% url 'adminpanel:motivos' %}">Motivos</a></li>
+      <li><a href="{% url 'adminpanel:motoristas' %}">Motoristas</a></li>
+      <li><a href="{% url 'adminpanel:pontos_de_apanho' %}">Pontos de Apanho</a></li>
+      <li><a href="{% url 'adminpanel:rotas' %}">Rotas</a></li>
+      <li><a href="{% url 'adminpanel:turnos' %}">Turnos</a></li>
+      <li><a href="{% url 'adminpanel:usuarios' %}">Usuários</a></li>
+      <li><a href="{% url 'adminpanel:veiculos' %}">Veículos</a></li>
+      <li>
+        <form id="logout-form-admin" action="{% url 'accounts:logout' %}" method="post" style="display:none;">
+          {% csrf_token %}
+        </form>
+        <a href="#" onclick="event.preventDefault(); document.getElementById('logout-form-admin').submit();">
+          Logout
+        </a>
+      </li>
+    </ul>
+  </aside>
+
+  <main class="content">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

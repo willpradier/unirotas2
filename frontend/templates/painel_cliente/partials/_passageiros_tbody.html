@@ -1,0 +1,16 @@
+{% for perfil in passageiros %}
+<tr>
+    <td>{{ perfil.user.username }}</td>
+    <td>{{ perfil.user.get_full_name|default:"-" }}</td>
+    <td>{{ perfil.user.email|default:"-" }}</td>
+    <td>{{ perfil.get_role_display }}</td>
+    <td>
+        <a href="#" class="btn-edit">Editar</a>
+        <a href="#" class="btn-delete" style="margin-left: 10px;">Deletar</a>
+    </td>
+</tr>
+{% empty %}
+<tr>
+    <td colspan="5">Nenhum passageiro encontrado.</td>
+</tr>
+{% endfor %}
